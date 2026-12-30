@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beelzeforexbroker.beelzeapps.co.za/sitemap.xml
