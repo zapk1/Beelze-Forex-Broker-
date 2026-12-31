@@ -6,7 +6,7 @@
 <title>Beelze Forex Broker</title>
 <meta name="description" content="Beelze Forex Broker. Register or sign in to view your account on your phone or computer.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://beelze.beelzeapps.co.za/">
+<link rel="canonical" href="https://beelzeforexbroker.beelzeapps.co.za/">
 <meta name="google-site-verification" content="PASTE_YOUR_GOOGLE_CODE_HERE">
 
 <link rel="manifest" href="/manifest.json">
@@ -20,7 +20,7 @@
 <meta property="og:site_name" content="Beelze Forex Broker">
 <meta property="og:title" content="Beelze Forex Broker">
 <meta property="og:description" content="Register or sign in to view your Beelze account.">
-<meta property="og:url" content="https://beelze.beelzeapps.co.za/">
+<meta property="og:url" content="https://beelzeforexbroker.beelzeapps.co.za/">
 <meta property="og:image" content="https://media.base44.com/images/public/6b3523af762c55a1bad7ac51/90e0ef115ba3d0d263294acc347f9d89_og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -30,7 +30,7 @@
   "@type": "WebSite",
   "name": "Beelze Forex Broker",
   "alternateName": "Beelze",
-  "url": "https://beelze.beelzeapps.co.za/"
+  "url": "https://beelzeforexbroker.beelzeapps.co.za/"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -355,7 +355,7 @@ body.navon #bottomnav{display:flex}
           <i><svg viewBox="0 0 24 24"><path d="M8.6 4v3.4M8.6 16.2V20"/><rect x="6.4" y="7.4" width="4.4" height="8.8" rx="1.2"/><path d="M15.4 5.6v2.6M15.4 17.4V20"/><rect x="13.2" y="8.2" width="4.4" height="9.2" rx="1.2"/></svg></i>
           <span>Trade</span>
         </button>
-        <button class="act" type="button" onclick="openDetail('funds')">
+                <button class="act" type="button" onclick="openDeposit()">
           <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v8.6"/><path d="m8.7 12.7 3.3 3.3 3.3-3.3"/></svg></i>
           <span>Deposit</span>
         </button>
@@ -451,7 +451,7 @@ body.navon #bottomnav{display:flex}
       </div>
 
       <div class="dcard acts4">
-        <button class="act" type="button">
+                <button class="act" type="button" onclick="openDeposit()">
           <i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4v8.6"/><path d="m8.7 12.7 3.3 3.3 3.3-3.3"/></svg></i>
           <span>Deposit</span>
         </button>
@@ -527,6 +527,45 @@ body.navon #bottomnav{display:flex}
     </div>
   </section>
 
+</div>
+
+<style>
+#depositSheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+#depositSheet.on{display:flex}
+#depositSheet .ds-card{width:100%;max-width:460px;background:var(--surface);border-radius:22px 22px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom,0px));color:var(--text);animation:dsUp .22s ease}
+@keyframes dsUp{from{transform:translateY(40px);opacity:.4}to{transform:translateY(0);opacity:1}}
+#depositSheet .ds-head{display:flex;align-items:center;justify-content:space-between}
+#depositSheet .ds-head h3{margin:0;font-size:18px;font-weight:800}
+#depositSheet .ds-head button{background:none;border:0;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}
+#depositSheet .ds-sub{margin:6px 0 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+#depositSheet .ds-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+#depositSheet .dep-chip{background:var(--chip);border:1px solid transparent;border-radius:12px;padding:11px 0;font-family:inherit;font-size:13px;font-weight:800;color:var(--text);cursor:pointer}
+#depositSheet .dep-chip.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+#depositSheet .ds-label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+#depositSheet #depAmount{width:100%;box-sizing:border-box;background:var(--chip);border:1px solid rgba(128,128,128,.28);border-radius:12px;padding:14px;font-family:inherit;font-size:17px;font-weight:800;color:var(--text);outline:none}
+#depositSheet .ds-go{width:100%;margin-top:14px;background:var(--accent);color:var(--accent-text);border:0;border-radius:14px;padding:15px;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer}
+#depositSheet .ds-go:disabled{opacity:.6}
+#depositSheet .ds-fine{margin:10px 0 0;font-size:11px;color:var(--muted);text-align:center}
+</style>
+
+<div id="depositSheet">
+  <div class="ds-card">
+    <div class="ds-head">
+      <h3>Deposit funds</h3>
+      <button type="button" onclick="closeDeposit()" aria-label="Close">&#10005;</button>
+    </div>
+    <p class="ds-sub">Your balance updates the moment PayFast confirms the payment.</p>
+    <div class="ds-chips">
+      <button type="button" class="dep-chip" data-amt="250" onclick="setDepositAmount(250)">R250</button>
+      <button type="button" class="dep-chip" data-amt="500" onclick="setDepositAmount(500)">R500</button>
+      <button type="button" class="dep-chip" data-amt="1000" onclick="setDepositAmount(1000)">R1 000</button>
+      <button type="button" class="dep-chip" data-amt="2500" onclick="setDepositAmount(2500)">R2 500</button>
+    </div>
+    <label class="ds-label" for="depAmount">Amount (ZAR)</label>
+    <input id="depAmount" type="number" inputmode="decimal" min="10" step="1" value="250" oninput="setDepositAmount(this.value)">
+    <button id="depGo" class="ds-go" type="button" onclick="startDeposit()">Pay R250 with PayFast</button>
+    <p class="ds-fine">Secure payment by PayFast · Card, EFT, SnapScan, Mobicred</p>
+  </div>
 </div>
 
 <div id="toast" role="status"></div>
@@ -695,8 +734,123 @@ function hydrate(){
   $('#fBalance').textContent = bal;
   $('#fEquity').textContent = bal;
   $('#fFree').textContent = bal;
-  $('#fLeverage').textContent = profile.leverage || '1:2000';
+    $('#fLeverage').textContent = profile.leverage || '1:2000';
+
+  checkDeposit();
 }
+
+/* ================= DEPOSITS (PayFast via Cloudflare Worker) ================= */
+const DEPOSIT_WORKER = 'https://beelzeforexbroker.white-mouse-5467.workers.dev';
+const DEPOSIT_KEY = 'beelze_pending_deposit';
+let depositAmount = 250;
+
+window.openDeposit = function(){
+  if (!profile || !fbUser) { toast('Sign in to deposit'); return; }
+  document.getElementById('depositSheet').classList.add('on');
+  setDepositAmount(depositAmount);
+};
+window.closeDeposit = function(){
+  document.getElementById('depositSheet').classList.remove('on');
+};
+window.setDepositAmount = function(v){
+  depositAmount = Number(v) || 0;
+  document.querySelectorAll('#depositSheet .dep-chip').forEach(c => {
+    c.classList.toggle('on', Number(c.dataset.amt) === depositAmount);
+  });
+  const input = document.getElementById('depAmount');
+  if (input && Number(input.value) !== depositAmount) input.value = depositAmount || '';
+  const btn = document.getElementById('depGo');
+  if (btn) btn.textContent = 'Pay R' + (depositAmount || 0) + ' with PayFast';
+};
+
+window.startDeposit = async function(){
+  const amt = Number(document.getElementById('depAmount').value);
+  if (!amt || amt < 10) { toast('Minimum deposit is R10'); return; }
+  const btn = document.getElementById('depGo');
+  btn.disabled = true;
+  btn.textContent = 'Opening PayFast…';
+  try {
+    const res = await fetch(DEPOSIT_WORKER + '/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: amt,
+        uid: profile.uid,
+        itemName: 'Beelze Forex Broker Deposit',
+        itemDesc: 'Account #' + profile.accountNumber + ' deposit',
+        nameFirst: (profile.name || '').split(' ')[0],
+        email: profile.email || '',
+        returnUrl: location.origin + location.pathname + '?dep=return',
+        cancelUrl: location.origin + location.pathname + '?dep=cancel'
+      })
+    });
+    const data = await res.json();
+    if (!data.ref) throw new Error(data.error || 'Could not start the payment');
+    localStorage.setItem(DEPOSIT_KEY, JSON.stringify({ ref: data.ref, amount: amt }));
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = data.url;
+    Object.keys(data.fields).forEach(k => {
+      const i = document.createElement('input');
+      i.type = 'hidden';
+      i.name = k;
+      i.value = data.fields[k];
+      form.appendChild(i);
+    });
+    document.body.appendChild(form);
+    form.submit();
+  } catch (e) {
+    btn.disabled = false;
+    setDepositAmount(amt);
+    toast(e.message || 'Payment could not start');
+  }
+};
+
+window.checkDeposit = async function(){
+  if (!profile || !fbUser || !db) return;
+  if (window._depCheckedFor === profile.uid) return;
+
+  const raw = localStorage.getItem(DEPOSIT_KEY);
+  const dep = new URLSearchParams(location.search).get('dep');
+  if (!raw && !dep) return;
+
+  window._depCheckedFor = profile.uid;
+
+  if (dep === 'cancel') {
+    localStorage.removeItem(DEPOSIT_KEY);
+    toast('Deposit cancelled');
+    history.replaceState({}, '', location.pathname);
+    return;
+  }
+
+  let pending = null;
+  try { pending = JSON.parse(raw); } catch (e) {}
+  if (!pending || !pending.ref) { localStorage.removeItem(DEPOSIT_KEY); return; }
+
+  try {
+    const res = await fetch(DEPOSIT_WORKER + '/status?ref=' + encodeURIComponent(pending.ref));
+    const data = await res.json();
+    if (!data.paid) { toast('Deposit is still pending with PayFast'); return; }
+    if (data.uid && data.uid !== profile.uid) { localStorage.removeItem(DEPOSIT_KEY); return; }
+    if (profile.lastDepositRef === pending.ref) { localStorage.removeItem(DEPOSIT_KEY); return; }
+
+    const amt = Number(data.amount || pending.amount || 0);
+    await db.collection(COL).doc(profile.uid).update({
+      balance: firebase.firestore.FieldValue.increment(amt),
+      lastDepositRef: pending.ref
+    });
+
+    profile.balance = Number(profile.balance || 0) + amt;
+    profile.lastDepositRef = pending.ref;
+    localStorage.removeItem(DEPOSIT_KEY);
+    if (dep) history.replaceState({}, '', location.pathname);
+    hydrate();
+    toast('Deposit received: ' + money(amt) + ' ' + (profile.currency || 'ZAR'));
+  } catch (e) {
+    console.error('Deposit check failed', e);
+    toast('Could not confirm the deposit yet');
+  }
+};
 
 /* ================= BOOT / AUTH STATE ================= */
 if (auth) {
